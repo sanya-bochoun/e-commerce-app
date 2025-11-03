@@ -10,7 +10,7 @@ const Header = () => {
     <div className="header">
       {/* LOGO */}
       <div className="header__logo">
-        <h2 className="header__logoTitle">TAZZYO.</h2>
+        <h2 className="header__logoTitle">tazzyo.</h2>
         <LocalGroceryStoreIcon className="header__logoImage" fontSize="large" />
       </div>
 
