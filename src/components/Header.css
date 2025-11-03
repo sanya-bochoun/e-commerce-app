@@ -3,9 +3,12 @@
     display: flex;
     align-items: center;
     background-color: #131921;
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 100;
+    width: 100%;
 }
 
 .header__logo {
@@ -13,7 +16,8 @@
     align-items: center;
     color: #ff9f00;
     margin-left: 25px;
-    margin-right: 25px;
+    margin-right: 0;
+    flex-shrink: 0;
 }
 
 .header__logoImage {
@@ -30,9 +34,11 @@
     display: flex;
     flex: 1;
     align-items: center;
-    margin: 0 10px;
+    margin-left: 25px;
+    margin-right: 25px;
     border-radius: 4px;
     overflow: hidden;
+    justify-content: center;
 }
 
 .header__searchInput {
@@ -62,6 +68,7 @@
     align-items: center;
     gap: 15px;
     margin-right: 25px;
+    flex-shrink: 0;
 }
 
 .nav__item {
@@ -102,4 +109,115 @@
     font-size: 13px;
     font-weight: 800;
     line-height: 1;
+}
+
+/* Responsive Design */
+/* Tablet */
+@media (max-width: 1024px) {
+    .header__logo {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .header__nav {
+        gap: 10px;
+        margin-right: 15px;
+    }
+
+    .nav__itemLineOne {
+        font-size: 9px;
+    }
+
+    .nav__itemLineTwo {
+        font-size: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header {
+        height: 60px;
+        flex-wrap: wrap;
+        padding: 5px 0;
+    }
+
+    .header__logo {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .header__logoTitle {
+        font-size: 16px;
+    }
+
+    .header__logoImage {
+        font-size: 20px !important;
+    }
+
+    .header__search {
+        order: 3;
+        width: calc(100% - 20px);
+        margin: 5px 10px;
+        flex: none;
+        max-width: none;
+    }
+
+    .header__searchInput {
+        height: 35px;
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .header__searchIcon {
+        height: 35px !important;
+        width: 35px !important;
+        padding: 6px 10px;
+    }
+
+    .header__nav {
+        gap: 8px;
+        margin-right: 10px;
+        flex: 1;
+        justify-content: flex-end;
+    }
+
+    .nav__item {
+        margin: 0;
+    }
+
+    .nav__itemLineOne {
+        font-size: 8px;
+    }
+
+    .nav__itemLineTwo {
+        font-size: 11px;
+    }
+
+    .itemBasket {
+        font-size: 20px !important;
+    }
+
+    .nav__basketCount {
+        font-size: 11px;
+        margin-left: 5px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .header__logoTitle {
+        font-size: 14px;
+    }
+
+    .nav__itemLineOne {
+        display: none;
+    }
+
+    .nav__itemLineTwo {
+        font-size: 10px;
+    }
+
+    .header__nav {
+        gap: 5px;
+    }
 }

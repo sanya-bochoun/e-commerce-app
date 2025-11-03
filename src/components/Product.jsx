@@ -1,30 +1,33 @@
 import React from "react";
 import "./Product.css";
 import StarIcon from "@mui/icons-material/Star";
-import productBagImage from "../assets/bag.jpg";
 
-const Product = () => {
+const Product = ({ id, title, price, rating, image }) => {
+  // แยกราคาเป็นส่วนหลักและทศนิยม
+  const priceParts = typeof price === 'number' ? price.toFixed(2).split('.') : String(price).split('.');
+  const mainPrice = priceParts[0];
+  const decimalPrice = priceParts[1] || '00';
+
   return (
-    
-      <div className="product">
-        <div className="product__info">
-          <p>Vimapo Foldable Travel Duffle Bag with Trolley Sleeve 40L - 18x14x8 inches Airline Underseat Lightweight Travel Bag - Packable Ripstop Nylon Carry on Bag...</p>
-          <p className="product__price">
-            <small>$</small>
-            <strong>30</strong>
-          </p>
-          <div className="product__ratingMain">
-            <StarIcon className="product__rating" />
-            <StarIcon className="product__rating" />
-            <StarIcon className="product__rating" />
-          </div>
+    <div className="product" data-product-id={id}>
+      <div className="product__info">
+        <p>{title}</p>
+        <p className="product__price">
+          <small className="product__priceSymbol">$</small>
+          <strong className="product__priceMain">{mainPrice}</strong>
+          <sup className="product__priceDecimal">.{decimalPrice}</sup>
+        </p>
+        <div className="product__ratingMain">
+          {Array.from({ length: rating || 0 }).map((_, idx) => (
+            <StarIcon className="product__rating" key={idx} />
+          ))}
         </div>
-
-        <img src={productBagImage} alt="bag" />
-
-        <button>Add to Basket</button>
       </div>
-    
+
+      <img src={image} alt={title || "product"} />
+
+      <button className="product__button">Add to Basket</button>
+    </div>
   );
 };
 
