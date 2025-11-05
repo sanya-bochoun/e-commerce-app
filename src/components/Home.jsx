@@ -8,6 +8,7 @@ import cookerImage from "../assets/cooker.jpg";
 import ps5ProImage from "../assets/ps5pro.jpg";
 import tvImage from "../assets/tv57.jpg";
 
+
 const Home = () => {
   return (
     <div className="home">

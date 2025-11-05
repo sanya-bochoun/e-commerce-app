@@ -1,6 +1,7 @@
 import React from "react";
 import "./Product.css";
 import StarIcon from "@mui/icons-material/Star";
+import Button from "./Button";
 
 const Product = ({ id, title, price, rating, image }) => {
   // แยกราคาเป็นส่วนหลักและทศนิยม
@@ -26,7 +27,7 @@ const Product = ({ id, title, price, rating, image }) => {
 
       <img src={image} alt={title || "product"} />
 
-      <button className="product__button">Add to Basket</button>
+      <Button>Add to Basket</Button>
     </div>
   );
 };
