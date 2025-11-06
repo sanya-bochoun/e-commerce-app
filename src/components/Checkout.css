@@ -1,5 +1,7 @@
 .checkout {
      display: flex;
+     align-items: flex-start;
+     gap: 20px;
      padding: 20px;
      background-color: white;
      margin-top: 70px;
@@ -8,6 +10,9 @@
  .checkout__ad {
      width: 100%;
      margin-bottom: 10px;
+     height: auto;
+     max-height: 150px;
+     object-fit: cover;
  }
  
  .checkout__title {
@@ -19,5 +24,14 @@
  .checkout__left {
      display: flex;
      flex-direction: column;
+     flex: 1;
+ }
 
+.checkout__right {
+     display: flex;
+     flex-direction: column;
+     align-items: flex-start;
+     align-self: flex-start;
+     margin-top: 0;
+     padding-top: 0;
  }
