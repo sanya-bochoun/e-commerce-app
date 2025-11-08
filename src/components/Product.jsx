@@ -2,8 +2,25 @@ import React from "react";
 import "./Product.css";
 import StarIcon from "@mui/icons-material/Star";
 import Button from "./Button";
+import { useStateValue } from "./StateContext";
 
 const Product = ({ id, title, price, rating, image }) => {
+
+  const [, dispatch] = useStateValue();
+
+  const addToBasket = () => {
+    dispatch({
+      type: "ADD_TO_BASKET",
+      item: {
+        id: id,
+        title: title,
+        image: image,
+        price: price,
+        rating: rating,
+      },
+    });
+  };
+
   // แยกราคาเป็นส่วนหลักและทศนิยม
   const priceParts = typeof price === 'number' ? price.toFixed(2).split('.') : String(price).split('.');
   const mainPrice = priceParts[0];
@@ -27,7 +44,7 @@ const Product = ({ id, title, price, rating, image }) => {
 
       <img src={image} alt={title || "product"} />
 
-      <Button>Add to Basket</Button>
+      <Button onClick={addToBasket}>Add to Basket</Button>
     </div>
   );
 };

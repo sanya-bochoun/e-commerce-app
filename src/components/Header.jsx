@@ -4,8 +4,15 @@ import ShoppingBasketIcon from "@mui/icons-material/ShoppingBasket";
 import LocalGroceryStoreIcon from "@mui/icons-material/LocalGroceryStore";
 import SearchIcon from "@mui/icons-material/Search";
 import { Link } from "react-router-dom";
+import { useStateValue } from "./StateContext";
 
 const Header = () => {
+  const [state] = useStateValue();
+
+  const getBasketCount = () => {
+    return state.basket?.length || 0;
+  };
+
   return (
     <div className="header">
       {/* LOGO */}
@@ -35,7 +42,7 @@ const Header = () => {
         <Link to="/checkout" style={{ textDecoration: "none" }}>
           <div className="nav__itemBasket">
             <ShoppingBasketIcon className="itemBasket" />
-            <span className="nav__itemLineTwo nav__basketCount">0</span>
+            <span className="nav__itemLineTwo nav__basketCount">{getBasketCount()}</span>
           </div>
         </Link>
       </div>
