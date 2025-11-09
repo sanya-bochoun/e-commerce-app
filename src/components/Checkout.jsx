@@ -25,9 +25,16 @@ const Checkout = () => {
                </h2>
 
                {basket.length === 0 ? (
-                 <div>
-                   <h2>Your Shopping Basket is empty</h2>
-                   <p>You have no items in your basket. To buy one or more items, click "Add to Basket" next to the item.</p>
+                 <div className="checkout__empty" aria-live="polite">
+                   <h3>Your Shopping Basket is empty</h3>
+                   <p>
+                     You have no items in your basket. Browse products and press
+                     <span className="checkout__emptyHighlight"> Add to Basket </span>
+                     เพื่อหยิบสินค้าเข้าตะกร้า
+                   </p>
+                   <a className="checkout__emptyCta" href="/">
+                     กลับไปเลือกซื้อสินค้า
+                   </a>
                  </div>
                ) : (
                  basket.map((item) => (

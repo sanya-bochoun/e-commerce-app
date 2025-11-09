@@ -77,6 +77,24 @@
     color: white;
 }
 
+.nav__authButton {
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.nav__authButton:hover .nav__itemLineTwo {
+    text-decoration: underline;
+}
+
+.nav__itemLink {
+    text-decoration: none;
+    color: white;
+}
+
 .nav__item:has(.itemBasket) {
     flex-direction: row;
     align-items: center;
@@ -183,6 +201,10 @@
 
     .nav__item {
         margin: 0;
+    }
+
+    .nav__authButton {
+        text-align: right;
     }
 
     .nav__itemLineOne {

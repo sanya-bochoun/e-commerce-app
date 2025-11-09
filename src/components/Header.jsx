@@ -3,15 +3,29 @@ import "./Header.css";
 import ShoppingBasketIcon from "@mui/icons-material/ShoppingBasket";
 import LocalGroceryStoreIcon from "@mui/icons-material/LocalGroceryStore";
 import SearchIcon from "@mui/icons-material/Search";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { signOut } from "firebase/auth";
+import { auth } from "../firebase";
 import { useStateValue } from "./StateContext";
 
 const Header = () => {
-  const [state] = useStateValue();
+  const navigate = useNavigate();
+  const [{ basket, user }] = useStateValue();
 
   const getBasketCount = () => {
-    return state.basket?.length || 0;
+    return basket?.length || 0;
   };
+
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      navigate("/");
+    } catch (error) {
+      console.error("sign out error", error);
+    }
+  };
+
+  const greetingName = user?.displayName || user?.email || "Guest";
 
   return (
     <div className="header">
@@ -31,10 +45,17 @@ const Header = () => {
 
       {/* NAVBAR */}
       <div className="header__nav">
-        <div className="nav__item">
-          <span className="nav__itemLineOne">Hello Guest</span>
-          <span className="nav__itemLineTwo">Sign In</span>
-        </div>
+        {user ? (
+          <button className="nav__item nav__authButton" onClick={handleSignOut}>
+            <span className="nav__itemLineOne">Hello {greetingName}</span>
+            <span className="nav__itemLineTwo">Sign Out</span>
+          </button>
+        ) : (
+          <Link to="/login" className="nav__item nav__itemLink">
+            <span className="nav__itemLineOne">Hello Guest</span>
+            <span className="nav__itemLineTwo">Sign In</span>
+          </Link>
+        )}
         <div className="nav__item">
           <span className="nav__itemLineOne">Your</span>
           <span className="nav__itemLineTwo">Shop</span>

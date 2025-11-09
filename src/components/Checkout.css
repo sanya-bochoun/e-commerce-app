@@ -27,6 +27,52 @@
      flex: 1;
  }
 
+.checkout__empty {
+     margin-top: 20px;
+     padding: 40px 30px;
+     border-radius: 12px;
+     background-color: #f6f6f6;
+     border: 1px dashed #d5d5d5;
+     text-align: center;
+     display: flex;
+     flex-direction: column;
+     gap: 12px;
+     align-items: center;
+}
+
+.checkout__empty h3 {
+     margin: 0;
+     font-size: 1.4rem;
+}
+
+.checkout__empty p {
+     margin: 0;
+     color: #555;
+     line-height: 1.6;
+}
+
+.checkout__emptyHighlight {
+     font-weight: 600;
+     color: #ff9900;
+     padding: 0 4px;
+}
+
+.checkout__emptyCta {
+     display: inline-block;
+     margin-top: 10px;
+     padding: 10px 18px;
+     background-color: #ff9900;
+     border-radius: 999px;
+     color: #111;
+     font-weight: 600;
+     text-decoration: none;
+     transition: background-color 0.2s ease;
+}
+
+.checkout__emptyCta:hover {
+     background-color: #f5a623;
+}
+
 .checkout__right {
      display: flex;
      flex-direction: column;

@@ -3,11 +3,22 @@ import "./CheckoutProduct.css";
 import StarIcon from "@mui/icons-material/Star";
 import Button from "./Button";
 
-const CheckoutProduct = ({ id, title, price, rating, image, onRemove }) => {
+const CheckoutProduct = ({
+  id,
+  title,
+  price,
+  rating,
+  image,
+  onRemove,
+  hideActions = false,
+}) => {
   // แยกราคาเป็นส่วนหลักและทศนิยม
-  const priceParts = typeof price === 'number' ? price.toFixed(2).split('.') : String(price).split('.');
+  const priceParts =
+    typeof price === "number"
+      ? price.toFixed(2).split(".")
+      : String(price ?? "0").split(".");
   const mainPrice = priceParts[0];
-  const decimalPrice = priceParts[1] || '00';
+  const decimalPrice = priceParts[1] || "00";
 
   return (
     <div className="checkoutProduct" data-product-id={id}>
@@ -18,9 +29,7 @@ const CheckoutProduct = ({ id, title, price, rating, image, onRemove }) => {
       />
 
       <div className="checkoutProduct__info">
-        <p className="checkoutProduct__title">
-          {title}
-        </p>
+        <p className="checkoutProduct__title">{title}</p>
         <p className="checkoutProduct__price">
           <small className="checkoutProduct__priceSymbol">$</small>
           <strong className="checkoutProduct__priceMain">{mainPrice}</strong>
@@ -32,9 +41,11 @@ const CheckoutProduct = ({ id, title, price, rating, image, onRemove }) => {
           ))}
         </div>
 
-        <Button onClick={onRemove} variant="danger">
-          Remove from Basket
-        </Button>
+        {!hideActions && onRemove && (
+          <Button onClick={onRemove} variant="danger">
+            Remove from Basket
+          </Button>
+        )}
       </div>
     </div>
   );
